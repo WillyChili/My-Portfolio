@@ -98,7 +98,7 @@ const DOMAINS: Record<string, string> = {
   "tins-derm": "tinsderm.com",
   "onboarding-redesign": "app.traditum.com",
   "analytics-dashboard": "app.concntric.com",
-  "design-system": "coderhouse.com/system",
+  "design-system": "charlychaves.com/design-system",
 };
 
 function BrowserMockup({
