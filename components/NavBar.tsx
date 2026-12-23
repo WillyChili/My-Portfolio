@@ -34,16 +34,14 @@ export default function NavBar() {
 
   return (
     <nav
+      className="site-nav"
       style={{
         position: "fixed",
         top: 0,
         left: 0,
         right: 0,
         zIndex: 40,
-        display: "grid",
-        gridTemplateColumns: "1fr auto 1fr",
         alignItems: "center",
-        padding: "0 clamp(1.5rem, 4vw, 3rem)",
         height: "52px",
         background: "rgba(17, 17, 17, 0.8)",
         backdropFilter: "blur(12px)",
@@ -79,7 +77,7 @@ export default function NavBar() {
       </button>
 
       {/* Links */}
-      <div style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
+      <div className="site-nav-links">
         {NAV_LINKS.map(({ label, id }) => (
           <button
             key={id}
@@ -90,7 +88,7 @@ export default function NavBar() {
               cursor: "pointer",
               padding: 0,
               fontFamily: "var(--font-pixel)",
-              fontSize: "14px",
+              fontSize: "inherit",
               letterSpacing: "0.08em",
               color: active === id ? "#E8E5E0" : "#7A7773",
               transition: "color 0.2s",
@@ -108,6 +106,12 @@ export default function NavBar() {
           </button>
         ))}
       </div>
+
+      {/* Undertone is a separate app on the same domain, so it needs a
+          plain link: next/link would try to load it as a page of this site. */}
+      <a href="/design-system" className="site-nav-system" aria-label="Design System">
+        <span className="site-nav-system-long">Design </span>System
+      </a>
     </nav>
   );
 }

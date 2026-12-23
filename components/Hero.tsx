@@ -237,7 +237,7 @@ export default function Hero() {
           Product Designer
         </span>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div className="hero-bar-place">
           <span style={{ fontFamily: "var(--font-pixel)", fontSize: "13px", letterSpacing: "0.08em", color: "#B0ADA8" }}>
             Buenos Aires, AR
           </span>
@@ -245,7 +245,7 @@ export default function Hero() {
           <BuenosAiresClock />
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+        <div className="hero-bar-social">
           {(
             [
               { href: "https://www.linkedin.com/in/charly-chaves/", label: "LinkedIn" },

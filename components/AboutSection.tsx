@@ -92,9 +92,9 @@ export default function AboutSection() {
 
         {/* Content grid */}
         <div
+          className="about-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 1fr",
             gap: "clamp(3rem, 6vw, 6rem)",
             alignItems: "start",
             maxWidth: "1100px",

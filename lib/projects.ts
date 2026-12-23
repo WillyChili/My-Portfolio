@@ -502,15 +502,3 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-/** Listed with the projects, but it opens the live system, not a case study. */
-export const undertone = {
-  slug: "design-system",
-  title: "Undertone",
-  company: "Design system",
-  year: "2026",
-  tags: ["Design System", "UI Design", "Prototyping"] as ProjectTag[],
-  summary: "The system I design with: 29 components and the foundations under them, each one live, with its states on show and the reasoning written down.",
-  coverImage: "/undertone/cover.png",
-  accentColor: "#E8734A",
-};

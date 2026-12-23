@@ -1,19 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { projects, undertone } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 import ProjectThumbnail from "@/components/ProjectThumbnail";
-
-type CardProject = Pick<
-  (typeof projects)[number],
-  "slug" | "title" | "company" | "year" | "tags" | "summary" | "coverImage" | "accentColor"
->;
-
-// Undertone closes the list. It opens the live system instead of a case study.
-const cards: { project: CardProject; href: string; external?: boolean }[] = [
-  ...projects.map((project) => ({ project, href: `/work/${project.slug}` })),
-  { project: undertone, href: "/design-system", external: true },
-];
 
 export default function ProjectsSection() {
   return (
@@ -58,20 +47,18 @@ export default function ProjectsSection() {
               color: "#6B6862",
             }}
           >
-            {cards.length} projects
+            {projects.length} projects
           </span>
         </div>
 
         {/* Project list */}
         <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-          {cards.map(({ project, href, external }, i) => (
+          {projects.map((project, i) => (
             <ProjectCard
               key={project.slug}
               project={project}
-              href={href}
-              external={external}
               index={i}
-              isLast={i === cards.length - 1}
+              isLast={i === projects.length - 1}
             />
           ))}
         </div>
@@ -82,26 +69,19 @@ export default function ProjectsSection() {
 
 function ProjectCard({
   project,
-  href,
-  external = false,
   index,
   isLast,
 }: {
-  project: CardProject;
-  href: string;
-  external?: boolean;
+  project: (typeof projects)[number];
   index: number;
   isLast: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
   const accent = project.accentColor;
-  // Undertone is a separate app on the same domain, so it needs a plain
-  // link: next/link would try to load it as a page of this site.
-  const Anchor = external ? "a" : Link;
 
   return (
-    <Anchor
-      href={href}
+    <Link
+      href={`/work/${project.slug}`}
       style={{ textDecoration: "none", display: "block" }}
     >
       <article
@@ -109,8 +89,6 @@ function ProjectCard({
         style={{
           position: "relative",
           display: "grid",
-          gridTemplateColumns: "400px 1fr",
-          gap: "64px",
           alignItems: "center",
           padding: "clamp(1.5rem, 3vw, 2.5rem) 0",
           paddingLeft: "clamp(1.5rem, 3vw, 2.5rem)",
@@ -227,6 +205,6 @@ function ProjectCard({
           coverImage={project.coverImage}
         />
       </article>
-    </Anchor>
+    </Link>
   );
 }
