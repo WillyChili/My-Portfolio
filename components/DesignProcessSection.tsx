@@ -91,6 +91,12 @@ const LINE_KEYFRAMES = `
   100% { clip-path: inset(0 100% 0 0); opacity: 0; }
 }`;
 
+// Phone version of the same sweep: top to bottom instead of left to right.
+const STEPS_LINE_KEYFRAMES = LINE_KEYFRAMES
+  .replace("dp-line", "dp-line-vertical")
+  .replaceAll("inset(0 100% 0 0)", "inset(0 0 100% 0)")
+  .replaceAll("inset(0 0% 0 0)", "inset(0 0 0% 0)");
+
 function nodeKeyframesCss() {
   return NODES.map((_, i) => {
     const center = (i / (NODES.length - 1)) * GROWTH_PCT;
@@ -134,6 +140,7 @@ export default function DesignProcessSection() {
   return (
     <section
       id="process"
+      className="home-section"
       style={{
         background: "#171717",
         padding: "40px clamp(1.5rem, 6vw, 5rem)",
@@ -146,6 +153,7 @@ export default function DesignProcessSection() {
       <div style={{ maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 1 }}>
         {/* Section header */}
         <div
+          className="section-head"
           style={{
             display: "flex",
             alignItems: "baseline",
@@ -188,6 +196,7 @@ export default function DesignProcessSection() {
         {/* Timeline */}
         <div
           ref={ref}
+          className="process-timeline"
           style={{
             display: "grid",
             gridTemplateColumns: `repeat(${NODES.length}, minmax(120px, 1fr))`,
@@ -386,7 +395,132 @@ export default function DesignProcessSection() {
           </div>
         ))}
       </div>
+
+        <ProcessSteps reduced={reduced} />
       </div>
     </section>
+  );
+}
+
+/**
+ * Phone layout for the timeline: the same nodes and looping sweep, stacked
+ * vertically so every caption sits next to its tool instead of scrolling
+ * off to the side. globals.css shows this below the phone breakpoint and
+ * hides it everywhere else.
+ */
+function ProcessSteps({ reduced }: { reduced: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Rows are all the same height, so the last node's center sits one row
+  // up from the bottom and the line can stop exactly on it.
+  const line: React.CSSProperties = {
+    position: "absolute",
+    left: "21px",
+    top: "22px",
+    width: "2px",
+    height: `calc(100% * ${NODES.length - 1} / ${NODES.length})`,
+    backgroundImage: DOTS_BG.replace("to right", "to bottom"),
+  };
+
+  return (
+    <div ref={ref} className="process-steps">
+      {!reduced && <style>{STEPS_LINE_KEYFRAMES}</style>}
+
+      <div aria-hidden style={{ ...line, color: "rgba(232, 229, 224, 0.15)" }} />
+      <div
+        aria-hidden
+        style={{
+          ...line,
+          color: "#E8E5E0",
+          opacity: visible ? 1 : 0,
+          ...(reduced
+            ? { transition: "opacity 0.6s ease" }
+            : {
+                clipPath: "inset(0 0 100% 0)",
+                animationName: visible ? "dp-line-vertical" : "none",
+                animationDuration: `${TOTAL_CYCLE_MS}ms`,
+                animationIterationCount: "infinite",
+                animationTimingFunction: EASE,
+              }),
+        }}
+      />
+
+      <ol style={{ listStyle: "none", display: "grid", gridAutoRows: "1fr", position: "relative" }}>
+        {NODES.map(({ id, label, accent, Icon, caption }, i) => (
+          <li key={id} style={{ display: "flex", gap: "1.125rem", paddingBottom: "1.75rem" }}>
+            <div
+              style={{
+                width: "44px",
+                height: "44px",
+                borderRadius: "50%",
+                background: "#1F1E1C",
+                borderStyle: "solid",
+                borderWidth: "1px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+                ["--accent" as string]: accent,
+                ["--accent-glow" as string]: `${accent}66`,
+                ...(reduced
+                  ? { borderColor: visible ? accent : "rgba(232,229,224,0.15)" }
+                  : {
+                      borderColor: "rgba(232,229,224,0.15)",
+                      animationName: visible ? `dp-node-${i}` : "none",
+                      animationDuration: `${TOTAL_CYCLE_MS}ms`,
+                      animationIterationCount: "infinite",
+                      animationTimingFunction: EASE,
+                    }),
+              }}
+            >
+              <Icon size={19} color="#E8E5E0" />
+            </div>
+            <div style={{ paddingTop: "0.2rem" }}>
+              <h3
+                style={{
+                  fontFamily: "var(--font-pixel)",
+                  fontSize: "12px",
+                  fontWeight: 400,
+                  letterSpacing: "0.06em",
+                  color: "#B0ADA8",
+                  marginBottom: "0.35rem",
+                }}
+              >
+                {label}
+              </h3>
+              <p
+                style={{
+                  fontFamily: "var(--font-sans), sans-serif",
+                  fontSize: "15px",
+                  lineHeight: 1.55,
+                  color: "#8A8781",
+                }}
+              >
+                {caption}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

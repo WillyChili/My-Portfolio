@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
+import { useSwipeCarousel } from "@/lib/useSwipeCarousel";
 
 const SCREENS = [
   { src: "/echo/login.jpeg", alt: "Login, echo, tu reflexión personal con IA" },
@@ -22,39 +23,16 @@ const DUPLICATED = [...SCREENS, ...SCREENS];
 export default function ScreensCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
-
-  useEffect(() => {
-    // Continuous auto-scroll is purely decorative — for
-    // prefers-reduced-motion, skip it entirely rather than slow it down,
-    // and let people browse the (non-duplicated) strip manually instead.
-    if (reduced) return;
-
-    const track = trackRef.current;
-    if (!track) return;
-
-    let animId: number;
-    let pos = 0;
-    const speed = 0.5;
-
-    const step = () => {
-      pos += speed;
-      const halfWidth = track.scrollWidth / 2;
-      if (pos >= halfWidth) pos = 0;
-      track.style.transform = `translateX(-${pos}px)`;
-      animId = requestAnimationFrame(step);
-    };
-
-    animId = requestAnimationFrame(step);
-
-    return () => {
-      cancelAnimationFrame(animId);
-    };
-  }, [reduced]);
+  // Continuous auto-scroll is purely decorative — for
+  // prefers-reduced-motion, skip it entirely rather than slow it down,
+  // and let people browse the (non-duplicated) strip manually instead.
+  useSwipeCarousel(trackRef, !reduced);
 
   const items = reduced ? SCREENS : DUPLICATED;
 
   return (
     <div
+      className="carousel"
       style={{
         width: "100vw",
         marginLeft: "calc(-50vw + 50%)",
@@ -64,6 +42,7 @@ export default function ScreensCarousel() {
     >
       <div
         ref={trackRef}
+        className="carousel-track"
         style={{
           display: "flex",
           gap: "clamp(1rem, 2vw, 1.5rem)",
@@ -76,6 +55,7 @@ export default function ScreensCarousel() {
         {items.map(({ src, alt }, i) => (
           <div
             key={`${src}-${i}`}
+            className="carousel-slide carousel-slide-phone"
             style={{
               flexShrink: 0,
               width: "260px",

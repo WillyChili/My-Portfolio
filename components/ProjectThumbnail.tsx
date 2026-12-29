@@ -34,6 +34,7 @@ export default function ProjectThumbnail({
   if (slug === "echo") {
     return (
       <div
+        className="project-thumb"
         style={{
           borderRadius: "12px",
           overflow: "hidden",
@@ -49,6 +50,7 @@ export default function ProjectThumbnail({
 
   return (
     <div
+      className="project-thumb"
       style={{
         position: "relative",
         borderRadius: "12px",

@@ -86,10 +86,11 @@ export default async function CaseStudyPage({
     }));
 
   return (
-    <main style={{ background: "#171717", minHeight: "100dvh" }}
+    <main className="case-page" style={{ background: "#171717", minHeight: "100dvh" }}
     >
       {/* Nav */}
       <nav
+        className="case-nav"
         style={{
           position: "sticky",
           top: 0,
@@ -134,6 +135,7 @@ export default async function CaseStudyPage({
 
       {/* Hero header */}
       <header
+        className="case-header"
         style={{
           padding:
             "clamp(3rem, 6vw, 6rem) clamp(1.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem)",
@@ -186,6 +188,7 @@ export default async function CaseStudyPage({
 
         {/* Meta strip */}
         <div
+          className="case-meta"
           style={{
             display: "flex",
             gap: "clamp(2rem, 4vw, 4rem)",
@@ -244,6 +247,7 @@ export default async function CaseStudyPage({
       >
         <RevealOnScroll delay={150}>
         <div
+          className="case-cover"
           style={{
             display: "grid",
             gridTemplateColumns: project.sections[0]?.type === "highlight"
@@ -268,6 +272,7 @@ export default async function CaseStudyPage({
               {/* Soft accent glow behind the cover, same idea as Echo's
                   colored cover treatment, kept subtle for a static image. */}
               <div
+                className="case-cover-glow"
                 style={{
                   position: "absolute",
                   inset: "-8%",
@@ -345,6 +350,7 @@ export default async function CaseStudyPage({
         </div>
 
         <div
+          className="case-sections"
           style={{
             padding: "clamp(2rem, 4vw, 3rem) 0 clamp(6rem, 10vw, 10rem)",
             maxWidth: "1000px",
@@ -549,6 +555,7 @@ function Section({
           {section.phases?.map((phase, i) => (
             <li
               key={phase.number}
+              className="case-phase"
               style={{
                 display: "grid",
                 gridTemplateColumns: "56px 1fr",
@@ -691,6 +698,7 @@ function Section({
           {section.steps?.map((step, i) => (
             <div
               key={i}
+              className="case-step"
               style={{
                 display: "grid",
                 gridTemplateColumns: "auto 1fr",
@@ -703,6 +711,7 @@ function Section({
             >
               {step.label ? (
                 <span
+                  className="case-step-number"
                   style={{
                     fontFamily: "var(--font-pixel)",
                     fontSize: "18px",
@@ -716,6 +725,7 @@ function Section({
                 </span>
               ) : (
                 <span
+                  className="case-step-bullet"
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -785,6 +795,7 @@ function Section({
           </h2>
         )}
         <div
+          className="case-stack"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
@@ -797,6 +808,7 @@ function Section({
           {section.stack?.map(({ name, role, category }) => (
             <div
               key={name}
+              className="case-stack-item"
               style={{
                 background: "#171717",
                 padding: "clamp(1.25rem, 2vw, 1.75rem)",
@@ -955,6 +967,7 @@ function Section({
       <div style={{ maxWidth: CONTENT_MAX }}>
         <ChapterEyebrow chapter={section.chapter} label={section.chapterLabel} accentColor={accentColor} />
         <div
+          className="case-two-col"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 1fr",

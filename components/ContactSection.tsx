@@ -4,6 +4,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
+      className="home-section"
       style={{
         background: "#171717",
         padding: "40px clamp(1.5rem, 6vw, 5rem)",
@@ -17,6 +18,7 @@ export default function ContactSection() {
       <div style={{ maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 1 }}>
         {/* Section header */}
         <div
+          className="section-head"
           style={{
             display: "flex",
             alignItems: "baseline",

@@ -190,6 +190,7 @@ export default function PrototypeCTA({
             style={{ width: "100%", display: "block", opacity: 0.9 }}
           />
           <div
+            className="cta-overlay"
             style={{
               position: "absolute",
               inset: 0,
@@ -214,6 +215,7 @@ export default function PrototypeCTA({
               See the working prototype
             </span>
             <span
+              className="cta-button"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -313,6 +315,7 @@ export default function PrototypeCTA({
               <form onSubmit={handleSubmit}>
                 <input
                   ref={inputRef}
+                  className="prototype-input"
                   type="password"
                   autoComplete="off"
                   value={value}

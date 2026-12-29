@@ -84,6 +84,7 @@ export default function LiveSiteCTA({
           style={{ width: "100%", display: "block", opacity: 0.9 }}
         />
         <div
+          className="cta-overlay"
           style={{
             position: "absolute",
             inset: 0,
@@ -108,6 +109,7 @@ export default function LiveSiteCTA({
             See the finished site, live
           </span>
           <span
+            className="cta-button"
             style={{
               display: "inline-flex",
               alignItems: "center",
