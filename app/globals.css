@@ -156,7 +156,8 @@ body {
 
 /* The strips center themselves on the text column. From xl up, the chapter
    list (190px column + 3rem gap, see app/work/[slug]/page.tsx) pushes that
-   column off-center, so move them back by half of it. The max-width is the
+   column off-center, so move them back by half of it (95px + 1.5rem; keep the
+   sum flat, a nested calc() here crashes the build). The max-width is the
    width the text already has there (CONTENT_MAX); without it the strips
    stretch the column on screens wider than about 1700px. */
 @media (min-width: 1280px) {
@@ -165,7 +166,7 @@ body {
   }
 
   .carousel {
-    margin-left: calc(-50vw + 50% - (190px + 3rem) / 2) !important;
+    margin-left: calc(50% - 50vw - 95px - 1.5rem) !important;
   }
 }
 
