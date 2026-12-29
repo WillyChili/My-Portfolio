@@ -11,13 +11,18 @@ const MAX_FLING = 2500; // px per second
 /**
  * Endless strip that moves on its own and can also be moved by hand: swipe on
  * touch screens, drag with a mouse, or scroll sideways on a trackpad. The
- * track must hold two identical sets of slides, so jumping by exactly one set
- * is invisible in both directions.
+ * track must hold `sets` identical sets of slides, so jumping by exactly one
+ * set is invisible in both directions. Two are enough unless a single set is
+ * narrower than the widest screens; then the strip needs three to fill them.
  *
  * Touch needs `touch-action: pan-y` on the strip (see .carousel in
  * globals.css): sideways swipes come here, vertical ones scroll the page.
  */
-export function useSwipeCarousel(trackRef: RefObject<HTMLDivElement | null>, enabled: boolean) {
+export function useSwipeCarousel(
+  trackRef: RefObject<HTMLDivElement | null>,
+  enabled: boolean,
+  sets = 2
+) {
   useEffect(() => {
     const track = trackRef.current;
     const strip = track?.parentElement;
@@ -36,7 +41,7 @@ export function useSwipeCarousel(trackRef: RefObject<HTMLDivElement | null>, ena
 
     const measure = () => {
       const slides = track.children as HTMLCollectionOf<HTMLElement>;
-      const secondSet = slides[slides.length / 2];
+      const secondSet = slides[slides.length / sets];
       if (!secondSet) return;
       lead = parseFloat(getComputedStyle(track).paddingLeft) || 0;
       setWidth = secondSet.offsetLeft - slides[0].offsetLeft;
@@ -125,5 +130,5 @@ export function useSwipeCarousel(trackRef: RefObject<HTMLDivElement | null>, ena
       strip.removeEventListener("dragstart", onDragStart);
       track.style.transform = "";
     };
-  }, [trackRef, enabled]);
+  }, [trackRef, enabled, sets]);
 }
