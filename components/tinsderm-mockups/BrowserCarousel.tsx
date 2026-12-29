@@ -37,7 +37,9 @@ const SCREENS = [
   },
 ];
 
-const DUPLICATED = [...SCREENS, ...SCREENS];
+// One set is about 2000px wide, so it takes three to fill very wide monitors.
+const SETS = 3;
+const REPEATED = Array.from({ length: SETS }, () => SCREENS).flat();
 
 function BrowserChrome({ path }: { path: string }) {
   return (
@@ -91,9 +93,9 @@ export default function BrowserCarousel() {
   // Continuous auto-scroll is purely decorative — for
   // prefers-reduced-motion, skip it entirely rather than slow it down,
   // and let people browse the (non-duplicated) strip manually instead.
-  useSwipeCarousel(trackRef, !reduced);
+  useSwipeCarousel(trackRef, !reduced, SETS);
 
-  const items = reduced ? SCREENS : DUPLICATED;
+  const items = reduced ? SCREENS : REPEATED;
 
   return (
     <div
