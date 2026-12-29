@@ -8,6 +8,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="work"
+      className="home-section"
       style={{
         background: "#171717",
         padding: "40px clamp(1.5rem, 6vw, 5rem)",
@@ -20,6 +21,7 @@ export default function ProjectsSection() {
       <div style={{ maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 1 }}>
         {/* Section header */}
         <div
+          className="section-head"
           style={{
             display: "flex",
             alignItems: "baseline",
@@ -104,6 +106,7 @@ function ProjectCard({
       >
         {/* Accent bar, signals "this is the one you're about to open" */}
         <span
+          className="project-card-bar"
           style={{
             position: "absolute",
             left: 0,
@@ -121,7 +124,7 @@ function ProjectCard({
         {/* Left: text */}
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           {/* Number + company */}
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <div className="project-meta" style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
             <span
               style={{
                 fontFamily: "var(--font-pixel)",
@@ -164,6 +167,7 @@ function ProjectCard({
 
           {/* Summary */}
           <p
+            className="project-summary"
             style={{
               fontFamily: "var(--font-sans), sans-serif",
               fontSize: "15px",
@@ -180,6 +184,7 @@ function ProjectCard({
             {project.tags.map((tag) => (
               <span
                 key={tag}
+                className="project-tag"
                 style={{
                   fontFamily: "var(--font-pixel)",
                   fontSize: "10px",

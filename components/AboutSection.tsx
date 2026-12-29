@@ -57,6 +57,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
+      className="home-section"
       style={{
         background: "#171717",
         padding: "40px clamp(1.5rem, 6vw, 5rem)",
@@ -69,6 +70,7 @@ export default function AboutSection() {
       <div style={{ maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 1 }}>
         {/* Section header */}
         <div
+          className="section-head"
           style={{
             display: "flex",
             alignItems: "baseline",
@@ -115,6 +117,7 @@ export default function AboutSection() {
               The best interface is the one no one has to think about.
             </h2>
             <p
+              className="about-copy"
               style={{
                 fontFamily: "var(--font-sans), sans-serif",
                 fontSize: "17px",
@@ -130,7 +133,7 @@ export default function AboutSection() {
           </div>
 
           {/* Right: details */}
-          <div style={{ display: "flex", flexDirection: "row", gap: "clamp(2rem, 4vw, 3.5rem)" }}>
+          <div className="about-lists" style={{ display: "flex", flexDirection: "row", gap: "clamp(2rem, 4vw, 3.5rem)" }}>
             {[
               {
                 label: "Toolkit",

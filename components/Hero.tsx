@@ -71,6 +71,7 @@ export default function Hero() {
       {/* Bright dot grid — revealed near cursor */}
       <div
         ref={brightGridRef}
+        className="hero-grid-bright"
         style={{
           position: "absolute",
           inset: 0,
@@ -131,6 +132,7 @@ export default function Hero() {
             charly chaves
           </span>
           <h2
+            className="hero-title"
             style={{
               fontFamily: "var(--font-sans), sans-serif",
               fontSize: "48px",
@@ -146,6 +148,7 @@ export default function Hero() {
             the person on the other end.
           </h2>
           <p
+            className="hero-copy"
             style={{
               fontFamily: "var(--font-sans), sans-serif",
               fontSize: "20px",
@@ -164,6 +167,7 @@ export default function Hero() {
 
         {/* Companies strip */}
         <div
+          className="hero-logos"
           style={{
             display: "flex",
             alignItems: "center",
@@ -218,6 +222,7 @@ export default function Hero() {
 
       {/* Fixed bottom nav */}
       <footer
+        className="hero-bar"
         style={{
           display: "flex",
           justifyContent: "space-between",
